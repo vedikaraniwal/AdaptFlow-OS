@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptFlow_OS_Project | Adaptive Workload Processing and Resource Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="scanlines"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span>AF</span><i></i></div>
+      <div><div class="brand-name">ADAPT<span>FLOW</span></div><small>OS PROJECT · OPERATING SYSTEMS LAB</small></div>
+    </div>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span><span class="nav-copy"><b>Overview</b><small>System at a glance</small></span><i></i></button>
+      <button class="nav-link" data-page="workload"><span class="nav-icon">◉</span><span class="nav-copy"><b>Workload Generator</b><small>Create task scenarios</small></span><i></i></button>
+      <button class="nav-link" data-page="cpu"><span class="nav-icon">▥</span><span class="nav-copy"><b>CPU Scheduling</b><small>FCFS · RR · Priority</small></span><i></i></button>
+      <button class="nav-link" data-page="disk"><span class="nav-icon">◈</span><span class="nav-copy"><b>Disk Scheduling</b><small>Head movement analysis</small></span><i></i></button>
+      <button class="nav-link" data-page="memory"><span class="nav-icon">▤</span><span class="nav-copy"><b>Memory & Buffers</b><small>Allocation and queue</small></span><i></i></button>
+      <button class="nav-link" data-page="workers"><span class="nav-icon">♧</span><span class="nav-copy"><b>Worker Pool</b><small>Threads and adaptation</small></span><i></i></button>
+      <button class="nav-link" data-page="monitor"><span class="nav-icon">⌁</span><span class="nav-copy"><b>System Monitor</b><small>Live host telemetry</small></span><i></i></button>
+      <button class="nav-link" data-page="reports"><span class="nav-icon">▧</span><span class="nav-copy"><b>Reports</b><small>Export experiment data</small></span><i></i></button>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><div><b>ENGINE STATUS</b><small id="sideStatus">Connected · WSL 2</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>ADAPTFLOW_OS_PROJECT</span><b>/</b><strong id="pageCrumb">OVERVIEW</strong></div>
+      <div class="top-right"><div class="system-pill"><i></i> SYSTEM ONLINE</div><div class="user-chip"><span>V</span><div><b>PROJECT CONSOLE</b><small>LOCAL SESSION</small></div></div></div>
+    </header>
+
+    <section class="page active" id="page-overview">
+      <div class="page-heading"><div><p class="kicker">MISSION CONTROL / 01</p><h1>System <em>Overview</em></h1></div><div class="clock-card"><small>CONTROL MODE</small><b>ADAPTIVE RESOURCE FLOW</b><span><i class="online-dot"></i> Operational</span></div></div>
+      <div class="overview-hero hud-card">
+        <div class="hero-copy"><p class="kicker">ADAPTIVE WORKLOAD PROCESSING SYSTEM</p><h2>Intelligent resource<br><em>orchestration.</em></h2><p>Generate workloads, coordinate POSIX workers and compare operating-system scheduling strategies from one control surface.</p><button class="cyan-btn" data-go="workload">CONFIGURE WORKLOAD <span>↗</span></button></div>
+        <div class="hero-radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-core">AF<span>CORE</span></div><i class="radar-sweep"></i><b class="radar-label label-one">THREAD SYNC</b><b class="radar-label label-two">QUEUE FLOW</b><b class="radar-label label-three">RESOURCE MAP</b></div>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>HOST CPU LOAD</span><b class="stat-symbol cyan">⌁</b></div><strong id="ovCpu">--%</strong><div class="line-meter"><i id="ovCpuBar"></i></div><small>Live system snapshot</small></article>
+        <article class="stat-card"><div class="stat-top"><span>MEMORY UTILIZATION</span><b class="stat-symbol blue">◌</b></div><strong id="ovMem">--%</strong><div class="line-meter"><i id="ovMemBar"></i></div><small id="ovMemText">Physical memory</small></article>
+        <article class="stat-card"><div class="stat-top"><span>COMPLETED TASKS</span><b class="stat-symbol aqua">▦</b></div><strong id="ovTasks">--</strong><div class="stat-bottom"><i class="online-dot"></i> Latest simulation</div><small>Workload engine output</small></article>
+        <article class="stat-card"><div class="stat-top"><span>ACTIVE WORKERS PEAK</span><b class="stat-symbol gold">♧</b></div><strong id="ovWorkers">--</strong><div class="stat-bottom"><i class="online-dot"></i> <span id="ovAllocationLabel">Adaptive worker pool</span></div><small>Maximum active worker target</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-title"><div><p class="kicker">HOST TELEMETRY</p><h3>CPU activity</h3></div><span class="tag">LIVE</span></div><div class="chart-box"><canvas id="overviewChart"></canvas></div></article>
+        <article class="panel"><div class="panel-title"><div><p class="kicker">QUICK ACCESS</p><h3>Subsystems</h3></div><span class="tiny-cross">✣</span></div><div class="quick-list">
+          <button data-go="cpu"><span class="quick-icon">▥</span><span><b>CPU Scheduler</b><small>Compare three algorithms</small></span><i>›</i></button>
+          <button data-go="disk"><span class="quick-icon">◈</span><span><b>Disk Scheduler</b><small>Evaluate four seek strategies</small></span><i>›</i></button>
+          <button data-go="workers"><span class="quick-icon">♧</span><span><b>Worker Pool</b><small>Fixed versus adaptive</small></span><i>›</i></button>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-workload">
+      <div class="page-heading"><div><p class="kicker">INPUT CONTROL / 02</p><h1>Workload <em>Generator</em></h1></div><div class="page-index">02 <span>/ 08</span></div></div>
+      <div class="single-layout">
+        <article class="panel feature-panel"><div class="panel-title"><div><p class="kicker">SCENARIO DESIGN</p><h3>Configure task generation</h3></div><span class="tag">INPUT PARAMETERS</span></div>
+          <div class="form-grid"><div class="field"><label for="scenario">WORKLOAD PROFILE</label><select id="scenario"><option value="normal">Normal workload</option><option value="burst">Burst workload</option><option value="congestion">Congestion workload</option></select><small>Controls generated CPU burst, arrival spacing and memory demand.</small></div>
+          <div class="field"><label for="taskCount">NUMBER OF TASKS <b id="taskLabel">24</b></label><input id="taskCount" type="range" min="4" max="120" value="24"><div class="range-labels"><span>4 tasks</span><span>120 tasks</span></div><small>Choose the number of tasks to generate for the experiment.</small></div>
+          <div class="field full"><label>RESOURCE ALLOCATION STRATEGY</label><div class="segmented"><button class="segment active" data-mode="adaptive">ADAPTIVE ALLOCATION</button><button class="segment" data-mode="fixed">FIXED ALLOCATION</button></div><small>Adaptive mode increases the active worker target as queue pressure rises.</small></div></div>
+          <div class="scenario-cards"><div class="scenario-card selected" data-scenario="normal" role="button" tabindex="0"><b>NORMAL</b><span>Balanced arrival and burst values</span></div><div class="scenario-card" data-scenario="burst" role="button" tabindex="0"><b>BURST</b><span>Higher burst demand, rapid arrivals</span></div><div class="scenario-card" data-scenario="congestion" role="button" tabindex="0"><b>CONGESTION</b><span>Rapid arrivals with high CPU and memory pressure</span></div></div>
+          <button class="cyan-btn run-button" id="runBtn">▶ &nbsp; GENERATE & RUN WORKLOAD</button><p class="form-note" id="controlNote">No workload executed in this session.</p>
+        </article>
+        <aside class="panel side-info"><p class="kicker">EXECUTION PIPELINE</p><h3>How the workload flows</h3><div class="pipeline"><div><i>01</i><span><b>Producer</b><small>Creates task metadata</small></span></div><div><i>02</i><span><b>Bounded queue</b><small>16 synchronized slots</small></span></div><div><i>03</i><span><b>POSIX workers</b><small>Concurrent task processing</small></span></div><div><i>04</i><span><b>Metrics engine</b><small>Collects experiment results</small></span></div></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-cpu">
+      <div class="page-heading"><div><p class="kicker">PROCESS MANAGEMENT / 03</p><h1>CPU <em>Scheduling</em></h1></div><div class="page-index">03 <span>/ 08</span></div></div>
+      <article class="panel feature-panel"><div class="panel-title"><div><p class="kicker">SCHEDULER BENCHMARK</p><h3>Algorithm performance</h3></div><span class="tag" id="cpuRunContext">AWAITING WORKLOAD</span></div><div class="chart-box tall"><canvas id="cpuChart"></canvas></div><div class="algorithm-verdict" id="cpuVerdict"><div><small>BEST CPU SCHEDULER</small><b id="cpuWinner">Awaiting workload</b><span id="cpuWinnerReason">Run a workload to compare all CPU scheduling algorithms.</span></div></div><div class="table-wrap"><table><thead><tr><th>ALGORITHM</th><th>AVERAGE WAIT</th><th>TURNAROUND</th><th>RESPONSE TIME</th><th>MAKESPAN</th><th>CPU UTILIZATION</th></tr></thead><tbody id="cpuRows"><tr><td colspan="6" class="empty">Run a workload to populate scheduling results.</td></tr></tbody></table></div></article>
+      <div class="note-strip"><b>ALGORITHMS INCLUDED</b><span>FCFS</span><span>ROUND ROBIN · QUANTUM 4</span><span>NON-PREEMPTIVE PRIORITY</span></div>
+    </section>
+
+    <section class="page" id="page-disk">
+      <div class="page-heading"><div><p class="kicker">STORAGE MANAGEMENT / 04</p><h1>Disk <em>Scheduling</em></h1></div><div class="page-index">04 <span>/ 08</span></div></div>
+      <article class="panel feature-panel"><div class="panel-title"><div><p class="kicker">SEEK OPTIMIZATION</p><h3>Head movement by algorithm</h3></div><span class="tag" id="diskRunContext">HEAD START: 53 · CYLINDERS: 0–199</span></div><div class="chart-box tall"><canvas id="diskChart"></canvas></div><div class="algorithm-verdict" id="diskVerdict"><div><small>BEST DISK SCHEDULER</small><b id="diskWinner">Awaiting workload</b><span id="diskWinnerReason">Run a workload to compare all disk scheduling algorithms.</span></div></div><div class="table-wrap"><table><thead><tr><th>ALGORITHM</th><th>TOTAL HEAD MOVEMENT</th><th>AVERAGE SEEK</th><th>AVG REQUEST WAIT</th><th>AVG COMPLETION</th><th>REQUEST SERVICE ORDER</th></tr></thead><tbody id="diskRows"><tr><td colspan="6" class="empty">Run a workload to populate disk results.</td></tr></tbody></table></div></article>
+      <div class="note-strip"><b>DISK POLICIES</b><span>FCFS</span><span>SSTF</span><span>SCAN</span><span>C-SCAN</span></div>
+    </section>
+
+    <section class="page" id="page-memory">
+      <div class="page-heading"><div><p class="kicker">MEMORY MANAGEMENT / 05</p><h1>Memory <em>& Buffers</em></h1></div><div class="page-index">05 <span>/ 08</span></div></div>
+      <div class="two-col memory-layout"><article class="panel"><div class="panel-title"><div><p class="kicker">TASK MEMORY ACCOUNTING</p><h3>Generated allocation demand</h3></div><span class="tag">SIMULATED</span></div><div class="memory-gauge"><div class="gauge-ring" id="gaugeRing"><div><b id="memoryPressure">--</b><small>PRESSURE</small></div></div><div class="gauge-details"><div><small>Memory capacity</small><b id="memoryCapacity">-- KB</b></div><div><small>Peak allocated</small><b id="peakAllocated">-- KB</b></div><div><small>Current free capacity</small><b id="freeCapacity">-- KB</b></div><div><small>Total requested / released</small><b id="allocationRelease">-- / -- KB</b></div><div><small>Allocation / release calls</small><b id="allocationCounts">-- / --</b></div><div><small>Largest task request</small><b id="largestTask">-- KB</b></div></div></div></article>
+      <article class="panel"><div class="panel-title"><div><p class="kicker">QUEUE CONTROL</p><h3>Bounded producer-consumer buffer</h3></div><span class="tag">SYNCHRONIZED</span></div><div class="queue-visual" id="queueVisual" aria-label="Peak queue occupancy"></div><small class="queue-visual-caption">PEAK BUFFER OCCUPANCY · 16 SLOTS · FULL QUEUE BLOCKS PRODUCER (NO DROP)</small><div class="queue-meta"><div><small>QUEUE CAPACITY</small><b id="queueCapacity">16</b></div><div><small>PEAK / AVERAGE LENGTH</small><b id="queuePeak">--</b></div><div><small>QUEUE UTILIZATION</small><b id="queueUtilization">--%</b></div><div><small>AVERAGE QUEUE WAIT</small><b id="queueWait">-- ms</b></div><div><small>PROCESSES WAITING (PEAK)</small><b id="queueWaitingPeak">--</b></div><div><small>PRODUCER BLOCK EVENTS</small><b id="producerBlocks">--</b></div><div><small>DROPPED TASKS</small><b id="droppedTasks">--</b></div><div><small>SYNC PRIMITIVES</small><b>Mutex + Semaphores</b></div></div></article></div><article class="panel memory-explain"><div class="panel-title"><div><p class="kicker">ALLOCATION MODE COMPARISON</p><h3>Fixed vs adaptive memory & queue behaviour</h3></div><span class="tag">SAME WORKLOAD</span></div><div class="table-wrap"><table><thead><tr><th>MODE</th><th>PEAK MEMORY</th><th>PEAK QUEUE</th><th>AVG QUEUE WAIT</th><th>ALLOCATION CALLS</th></tr></thead><tbody id="memoryCompareRows"><tr><td colspan="5">Run a workload to compare both modes.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="page-workers">
+      <div class="page-heading"><div><p class="kicker">CONCURRENCY CONTROL / 06</p><h1>Worker <em>Pool</em></h1></div><div class="page-index">06 <span>/ 08</span></div></div>
+      <div class="two-col"><article class="panel"><div class="panel-title"><div><p class="kicker">ALLOCATION BENCHMARK</p><h3>Fixed vs adaptive execution</h3></div><span class="tag">MEASURED TIME</span></div><div class="chart-box tall"><canvas id="compareChart"></canvas></div></article>
+      <article class="panel"><div class="panel-title"><div><p class="kicker">LATEST WORKER RUN</p><h3>Worker pool status</h3></div><span class="tag">PTHREADS</span></div><div class="worker-big"><b id="workerPeak">--</b><span>PEAK ACTIVE WORKERS</span></div><div class="worker-stats"><div><small>Completed tasks</small><b id="workerCompleted">--</b></div><div><small>Processes waiting (peak)</small><b id="workerWaitingPeak">--</b></div><div><small>Elapsed time</small><b id="workerElapsed">-- ms</b></div><div><small>Average host CPU</small><b id="workerAvgCpu">--%</b></div><div><small>Peak host CPU</small><b id="workerMaxCpu">--%</b></div><div><small>Peak pending I/O</small><b id="workerPending">--</b></div><div><small>Processed memory</small><b id="processedMemory">-- KB</b></div></div></article></div>
+      <article class="panel memory-explain"><p class="kicker">ADAPTIVE POLICY · LIVE INPUT SIGNALS</p><h3>CPU + queue + pending-I/O aware scaling</h3><div class="queue-meta"><div><small>POLICY</small><b id="adaptivePolicy">Queue + CPU + I/O</b></div><div><small>ACTIVE WORKER RANGE</small><b id="workerRange">2–6</b></div><div><small>AVERAGE CPU DURING RUN</small><b id="adaptiveAvgCpu">--%</b></div><div><small>PEAK QUEUE / PENDING I/O</small><b id="adaptivePeaks">-- / --</b></div></div></article>
+    </section>
+
+    <section class="page" id="page-monitor">
+      <div class="page-heading"><div><p class="kicker">LIVE TELEMETRY / 07</p><h1>System <em>Monitor</em></h1></div><div class="page-index">07 <span>/ 08</span></div></div>
+      <div class="stat-grid monitor-stats"><article class="stat-card"><div class="stat-top"><span>CPU UTILIZATION</span><b class="stat-symbol cyan">⌁</b></div><strong id="monCpu">--%</strong><div class="line-meter"><i id="monCpuBar"></i></div><small>psutil host snapshot</small></article><article class="stat-card"><div class="stat-top"><span>MEMORY UTILIZATION</span><b class="stat-symbol blue">◌</b></div><strong id="monMem">--%</strong><div class="line-meter"><i id="monMemBar"></i></div><small id="monMemDetail">Physical memory</small></article><article class="stat-card"><div class="stat-top"><span>ROOT DISK USAGE</span><b class="stat-symbol aqua">▤</b></div><strong id="monDisk">--%</strong><div class="line-meter"><i id="monDiskBar"></i></div><small>Filesystem usage</small></article><article class="stat-card"><div class="stat-top"><span>CPU CORES</span><b class="stat-symbol gold">⌘</b></div><strong id="monCores">--</strong><div class="stat-bottom"><i class="online-dot"></i> Available logical cores</div><small>Detected by psutil</small></article></div>
+      <article class="panel"><div class="panel-title"><div><p class="kicker">LIVE TELEMETRY HISTORY</p><h3>CPU load trend</h3></div><span class="tag">REFRESH · 2.5 SEC</span></div><div class="chart-box tall"><canvas id="monitorChart"></canvas></div></article><article class="panel memory-explain"><div class="panel-title"><div><p class="kicker">LIVE ENGINE TELEMETRY</p><h3>Queue, workers, I/O and allocated memory</h3></div><span class="tag" id="engineMonitorTag">WAITING FOR SIMULATION</span></div><div class="chart-box tall"><canvas id="resourceChart"></canvas></div><div class="queue-meta"><div><small>PROCESSES CURRENTLY WAITING</small><b id="liveQueue">--</b></div><div><small>CURRENT ACTIVE WORKERS</small><b id="liveWorkers">--</b></div><div><small>CURRENT PENDING I/O</small><b id="livePendingIO">--</b></div><div><small>CURRENT ALLOCATED MEMORY</small><b id="liveMemory">-- KB</b></div></div></article>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="page-heading"><div><p class="kicker">EXPERIMENT OUTPUT / 08</p><h1>Reports <em>& Exports</em></h1></div><div class="page-index">08 <span>/ 08</span></div></div>
+      <div class="report-hero panel"><div class="report-symbol">▧</div><div><p class="kicker">PERFORMANCE REPORT BUILDER</p><h2>Turn experiment data into a report.</h2><p>Export scheduling metrics, disk head movement, worker-pool benchmarks, memory accounting and host snapshots.</p><button class="cyan-btn" id="reportBtn">GENERATE REPORT <span>↗</span></button></div></div>
+      <article class="panel"><div class="panel-title"><div><p class="kicker">AVAILABLE EXPORTS</p><h3>Latest generated files</h3></div><span class="tag">JSON + TEXT</span></div><div class="report-files" id="reportFiles"><div class="empty">Run a simulation, then generate a report to create downloadable files.</div></div></article>
+    </section>
+    <footer class="footer"><span>ADAPTFLOW <b>◆</b> ADAPTIVE WORKLOAD PROCESSING SYSTEM</span><span id="lastUpdated">NO EXPERIMENT RECORDED</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/js/app.js"></script>
+</body></html>

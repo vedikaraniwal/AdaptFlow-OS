@@ -1,0 +1,8 @@
+build/
+build_test/
+.venv/
+__pycache__/
+*.pyc
+logs/*.json
+reports/*.json
+reports/*.txt
